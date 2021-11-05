@@ -1,5 +1,7 @@
 # cse434-project initial plan
 
+11/05 meeting
+
 ## Stories
 
 > http://pl.postech.ac.kr/~gla/cs434/slide2021/project.sorting.pdf

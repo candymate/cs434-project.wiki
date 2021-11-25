@@ -1,1 +1,1 @@
-1
+Merging: [Link](https://github.com/candymate/cs434-project/wiki/Design-Merging)

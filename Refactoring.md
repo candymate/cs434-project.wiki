@@ -68,6 +68,8 @@ Total Flow
 master: server open
 worker(client) -> master(server): connection request
 master(server) -> worker(client): connection ok
+master(client) -> worker(server): worker connection info
+worker(server) -> master(client): ok
 
 master: SAMPLING_START
 master(client) -> worker(server): sampling start (if all connection complete)

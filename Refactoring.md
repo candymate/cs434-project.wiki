@@ -77,6 +77,33 @@ worker(server) -> master(client): ok
 
 master(client) -> worker(server): sort/partition start (if all ok sign come)
 worker(client) -> master(server): ok
+	worker: do sort/partition
+worker(client) -> master(server): sort/partition done
+master(server) -> worker(client): ok
+
+master(client) -> worker(server): shuffling start (if all ok sign come)
+worker(client) -> master(server): ok
+	worker <-> worker: shuffling
+worker(client) -> master(server): shuffling done
+master(server) -> worker(client): ok
+
+master(client) -> worker(server): merging start (if all ok sign come)
+worker(client) -> master(server): ok
+	worker: merge
+worker(client) -> master(server): merging done
+master(server) -> worker(client): ok
+
+master(client) -> worker(server): checking start (if all ok sign come)
+worker(client) -> master(server): ok
+	worker: merge
+worker(client) -> master(server): checking done (with report)
+master(server) -> worker(client): ok
+
+master(client) -> worker(server): all done, finish (if all ok sign come)
+worker(client) -> master(server): ok
+
+master: finish
+worker: finish
 ```
 
 Code - master

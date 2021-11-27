@@ -60,6 +60,8 @@ master -> worker: ok (master server needed)
 
 최우선 과제: 코드상으로 control을 깔끔하게 나타내기
 
+worker(client) → master(server) : state transition (barrier is needed)
+
 Total Flow
 
 ```
@@ -67,14 +69,21 @@ master: server open
 worker(client) -> master(server): connection request
 master(server) -> worker(client): connection ok
 
+master: SAMPLING_START
 master(client) -> worker(server): sampling start (if all connection complete)
 worker(server) -> master(client): ok
+	worker: SAMPLING_START (condition variable) -> sampling next
 	worker: do sampling
 	worker(client) -> master(server): sampling done (with sampled data)
 	master(server) -> worker(client): ok
-master(client) -> worker(server): pivot (if all sampling done)
-worker(server) -> master(client): ok
+	master: SAMPLING_PIVOT (wait for all clients) (barrier)
+	master(client) -> worker(server): pivot (if all sampling done)
+	worker(server) -> master(client): ok
+worker(client) -> master(server): done
+master(server) -> worker(client): ok
+master: SAMPLING_FINISH
 
+master: SORT_PARTITION_START
 master(client) -> worker(server): sort/partition start (if all ok sign come)
 worker(client) -> master(server): ok
 	worker: do sort/partition
@@ -95,7 +104,7 @@ master(server) -> worker(client): ok
 
 master(client) -> worker(server): checking start (if all ok sign come)
 worker(client) -> master(server): ok
-	worker: merge
+	worker: check
 worker(client) -> master(server): checking done (with report)
 master(server) -> worker(client): ok
 
